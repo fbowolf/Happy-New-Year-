@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สวัสดีปีใหม่ 2027 ✨</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Noto+Sans+Thai:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="fireworksCanvas"></canvas>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="badge">Happy New Year 2027</div>
+            <h1>สวัสดีปีใหม่นะ 🎆</h1>
+            <p class="subtitle">ขอบคุณที่ยังอยู่คุยกันมาจนถึงวันสุดท้ายของปี</p>
+        </header>
+
+        <!-- Main Letter Card -->
+        <section class="card letter-card">
+            <div class="letter-content">
+                <p>ถึงปั้นหยา</p>
+                <p>ปีที่ผ่านมาอาจจะมีทั้งวันที่ดีและวันที่เหนื่อย แต่ดีใจมากๆ เลยนะที่ระหว่างทางยังมีเธอให้ทักไปคุย ให้คอยบ่น คอยหัวเราะ และแบ่งปันเรื่องราวต่างๆ ด้วยกัน</p>
+                <p>ในปี 2027 นี้ อยากขอให้เป็นปีที่ใจดีกับเธอมากๆ เจอแต่เรื่องที่ทำให้ยิ้มได้ มีความสุขในทุกๆ วัน และไม่ว่าจะเจอเรื่องอะไรก็ขอให้ผ่านไปได้แบบสบายๆ เลยนะ</p>
+                <p class="signature">— จากคนที่ยังอยากคุยกับเธอไปเรื่อยๆ</p>
+            </div>
+        </section>
+
+        <!-- Interactive Wishes -->
+        <section class="wishes-section">
+            <h2>ลองกดเปิดดูคำอวยพรนะ ✨</h2>
+            <div class="wishes-grid">
+                <button class="wish-btn" onclick="revealWish(this, 'ขอให้สุขภาพแข็งแรง ไม่ปวดหลัง นอนหลับเต็มอิ่มทุกคืน 😴')">
+                    <span>พรข้อที่ 1</span>
+                </button>
+                <button class="wish-btn" onclick="revealWish(this, 'ขอให้กินอะไรก็อร่อย น้ำหนักไม่ขึ้น เงินในบัญชีมีแต่เพิ่ม 🍜')">
+                    <span>พรข้อที่ 2</span>
+                </button>
+                <button class="wish-btn" onclick="revealWish(this, 'ขอให้เจอแต่คนน่ารักๆ สังคมดีๆ ไม่เจอเรื่องให้ปวดหัว 🍀')">
+                    <span>พรข้อที่ 3</span>
+                </button>
+                <button class="wish-btn" onclick="revealWish(this, 'ขอให้ทุกความตั้งใจในปีนี้สำเร็จแบบปังๆ เลยนะ 🚀')">
+                    <span>พรข้อที่ 4</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Meme P.S. Section -->
+        <section class="card meme-card">
+            <h3>ป.ล. จากใจ...</h3>
+            <p class="meme-text">
+                เอาจริงๆ พิมพ์มาตั้งเยอะก็เขินนะ <br>
+                เอาเป็นว่า <strong>พรข้อไหนเจ๋งๆ ก็ให้เธอหมดเลยละกัน!</strong> 😎<br>
+                <span class="small-note">(ส่วนเราขอแค่ยังได้ทักไปกวนเธอเหมือนเดิมก็พอ 555)</span>
+            </p>
+            <button class="claim-btn" onclick="claimAllWishes()">รับพรแบบเหมาหมด 🎁</button>
+        </section>
+
+        <!-- Polaroid Photo Section -->
+        <section class="photo-section">
+            <div class="polaroid">
+                <div class="tape"></div>
+                <img src="GEM_PHOTO_1F91570E-2F4A-44ED-9452-D1AC01A0BE05_L0_001_recent_photo_69783BC6-2103-402B-9607-621435EB2BD2.jpg" alt="รูปคู่ของเรา" class="polaroid-img">
+                <p class="caption">อยู่คุยกันไปเรื่อยๆ นะ ✨</p>
+            </div>
+        </section>
+
+        <!-- Fireworks Action -->
+        <div class="action-area">
+            <button class="firework-btn" onclick="launchMultipleFireworks(5)">กดจุดพลุฉลองกัน 🎇</button>
+        </div>
+    </div>
+
+    <!-- Popup Modal -->
+    <div id="modal" class="modal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <h3>🎉 ยืนยันการรับพร</h3>
+            <p>รับทราบ! โอนพรที่ดีที่สุดของปี 2027 ให้เธอ <strong>100%</strong> แล้ว (ห้ามคืนด้วยนะ)</p>
+            <button class="close-btn" onclick="closeModal()">ตกลงจ้า</button>
+        </div>
+    </div>
+
+    <script>
+        // Reveal Wish Card
+        function revealWish(btn, message) {
+            if (!btn.classList.contains('revealed')) {
+                btn.classList.add('revealed');
+                btn.innerHTML = `<span>${message}</span>`;
+                createFirework(
+                    Math.random() * canvas.width,
+                    Math.random() * (canvas.height * 0.5)
+                );
+            }
+        }
+
+        // Claim All Wishes Modal
+        function claimAllWishes() {
+            document.getElementById('modal').classList.add('show');
+            launchMultipleFireworks(5);
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('show');
+        }
+
+        // Fireworks Canvas Animation
+        const canvas = document.getElementById('fireworksCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const colors = ['#ffd166', '#ef476f', '#06d6a0', '#118ab2', '#ffffff', '#f7b267'];
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 5 + 2;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.015 + 0.01;
+                this.gravity = 0.05;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += this.gravity;
+                this.alpha -= this.decay;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 2.5, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function createFirework(x, y) {
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            for (let i = 0; i < 45; i++) {
+                particles.push(new Particle(x, y, color));
+            }
+        }
+
+        function launchMultipleFireworks(count) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    createFirework(
+                        Math.random() * (canvas.width * 0.8) + canvas.width * 0.1,
+                        Math.random() * (canvas.height * 0.45) + canvas.height * 0.1
+                    );
+                }, i * 300);
+            }
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(11, 16, 38, 0.2)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach((p, index) => {
+                p.update();
+                p.draw();
+                if (p.alpha <= 0) particles.splice(index, 1);
+            });
+
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // Click anywhere on background to launch firework
+        document.addEventListener('click', (e) => {
+            if (e.target.tagName !== 'BUTTON' && !e.target.closest('.modal-content')) {
+                createFirework(e.clientX, e.clientY);
+            }
+        });
+
+        // Initial welcome fireworks
+        setTimeout(() => launchMultipleFireworks(3), 600);
+    </script>
+</body>
+</html>
