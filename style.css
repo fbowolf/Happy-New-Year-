@@ -1,0 +1,303 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Noto Sans Thai', sans-serif;
+    background: linear-gradient(135deg, #0b1026 0%, #1a2342 50%, #101730 100%);
+    color: #f4f6fb;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+#fireworksCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 48px 20px 80px;
+    text-align: center;
+}
+
+/* Header */
+.header {
+    margin-bottom: 36px;
+}
+
+.badge {
+    display: inline-block;
+    background: rgba(255, 209, 102, 0.15);
+    color: #ffd166;
+    border: 1px solid rgba(255, 209, 102, 0.4);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+}
+
+.header h1 {
+    font-family: 'Mali', cursive;
+    font-size: clamp(2rem, 6vw, 3rem);
+    color: #ffd166;
+    margin-bottom: 10px;
+    text-shadow: 0 0 20px rgba(255, 209, 102, 0.3);
+}
+
+.subtitle {
+    color: #cbd5e1;
+    font-size: 1.05rem;
+    font-weight: 300;
+}
+
+/* Cards */
+.card {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    padding: 28px 24px;
+    margin-bottom: 28px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+}
+
+.letter-content {
+    text-align: left;
+    line-height: 1.85;
+    font-size: 1.02rem;
+    color: #e2e8f0;
+}
+
+.letter-content p {
+    margin-bottom: 14px;
+}
+
+.letter-content .signature {
+    text-align: right;
+    margin-top: 20px;
+    margin-bottom: 0;
+    color: #ffd166;
+    font-family: 'Mali', cursive;
+    font-size: 1.1rem;
+}
+
+/* Wishes Grid */
+.wishes-section {
+    margin-bottom: 36px;
+}
+
+.wishes-section h2 {
+    font-family: 'Mali', cursive;
+    font-size: 1.4rem;
+    margin-bottom: 18px;
+    color: #f8fafc;
+}
+
+.wishes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+}
+
+.wish-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px dashed rgba(255, 209, 102, 0.5);
+    color: #ffd166;
+    padding: 20px 16px;
+    border-radius: 16px;
+    font-family: 'Noto Sans Thai', sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wish-btn:hover {
+    background: rgba(255, 209, 102, 0.15);
+    transform: translateY(-3px);
+}
+
+.wish-btn.revealed {
+    background: rgba(255, 209, 102, 0.18);
+    border-style: solid;
+    border-color: #ffd166;
+    color: #fff;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* Meme Section */
+.meme-card h3 {
+    font-family: 'Mali', cursive;
+    color: #ffd166;
+    font-size: 1.35rem;
+    margin-bottom: 12px;
+}
+
+.meme-text {
+    line-height: 1.8;
+    font-size: 1.05rem;
+    color: #f1f5f9;
+    margin-bottom: 20px;
+}
+
+.small-note {
+    font-size: 0.9rem;
+    color: #94a3b8;
+}
+
+.claim-btn, .firework-btn, .close-btn {
+    background: linear-gradient(135deg, #ffd166 0%, #f7b267 100%);
+    color: #101730;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 999px;
+    font-family: 'Mali', cursive;
+    font-weight: 700;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 6px 20px rgba(255, 209, 102, 0.35);
+}
+
+.claim-btn:hover, .firework-btn:hover, .close-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(255, 209, 102, 0.5);
+}
+
+/* Polaroid Photo */
+.photo-section {
+    display: flex;
+    justify-content: center;
+    margin: 40px 0 32px;
+}
+
+.polaroid {
+    position: relative;
+    background: #161d38;
+    border: 2px solid rgba(255, 209, 102, 0.45);
+    padding: 14px 14px 22px;
+    border-radius: 12px;
+    max-width: 320px;
+    width: 100%;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+    transform: rotate(-1.5deg);
+    transition: transform 0.3s ease;
+}
+
+.polaroid:hover {
+    transform: rotate(0deg) scale(1.02);
+}
+
+.tape {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 24px;
+    background: rgba(255, 209, 102, 0.35);
+    backdrop-filter: blur(4px);
+    border-radius: 3px;
+}
+
+.polaroid-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.caption {
+    font-family: 'Mali', cursive;
+    color: #ffd166;
+    font-size: 1.05rem;
+    margin-top: 14px;
+}
+
+/* Action Area */
+.action-area {
+    margin-top: 16px;
+}
+
+.firework-btn {
+    background: transparent;
+    color: #ffd166;
+    border: 1.5px solid #ffd166;
+    box-shadow: none;
+}
+
+.firework-btn:hover {
+    background: rgba(255, 209, 102, 0.15);
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(6px);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: #1a2342;
+    border: 1.5px solid #ffd166;
+    border-radius: 20px;
+    padding: 32px 24px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    animation: popIn 0.3s ease;
+}
+
+.modal-content h3 {
+    font-family: 'Mali', cursive;
+    color: #ffd166;
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+}
+
+.modal-content p {
+    color: #e2e8f0;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+@keyframes popIn {
+    from {
+        transform: scale(0.85);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
